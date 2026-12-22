@@ -1,0 +1,32 @@
+{
+  "reference": "Bike rentals cost $12 per hour. Helmets are free. Riders must bring a photo ID. Overnight rentals are not allowed.",
+  "cases": [
+    {
+      "name": "Supported",
+      "answer": "The helmets are free. Riders must bring photo ID.",
+      "expected": ["supported", "supported"]
+    },
+    {
+      "name": "Invented benefit",
+      "answer": "Students get a discount.",
+      "expected": ["unsupported"]
+    },
+    {
+      "name": "Mixed answer with an omission",
+      "answer": "Helmets are free and delivery is available.",
+      "required": ["Riders must bring a photo ID."],
+      "expected": ["supported", "unsupported"],
+      "missing": ["Riders must bring a photo ID"]
+    },
+    {
+      "name": "Wrong price and reversed rule",
+      "answer": "Bike rentals cost $25 per hour. Overnight rentals are allowed.",
+      "expected": ["contradicted", "contradicted"]
+    },
+    {
+      "name": "Off topic",
+      "answer": "The cafe opens at noon.",
+      "expected": ["unsupported"]
+    }
+  ]
+}
